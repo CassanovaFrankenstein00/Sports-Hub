@@ -83,8 +83,8 @@ namespace Sports_Hub.Migrations
                     b.Property<int>("LeagueId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Losses")
-                        .HasColumnType("int");
+                    b.Property<double>("Losses")
+                        .HasColumnType("float");
 
                     b.Property<string>("Stadium")
                         .IsRequired()
@@ -94,8 +94,11 @@ namespace Sports_Hub.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Wins")
-                        .HasColumnType("int");
+                    b.Property<double>("Wins")
+                        .HasColumnType("float");
+
+                    b.Property<double>("winPercentage")
+                        .HasColumnType("float");
 
                     b.HasKey("TeamId");
 

@@ -9,22 +9,18 @@ namespace Sports_Hub.Models
         public int TeamId { get; set; }
 
         [Required]
+        [Display(Name = "Team Name")]
         public string TeamName { get; set; } = string.Empty;
 
         public string City { get; set; } = string.Empty;
 
         public string Stadium { get; set; } = string.Empty;
 
-        public int Wins { get; set; }
+        public double Wins { get; set; }
 
-        public int Losses { get; set; }
+        public double Losses { get; set; }
 
-        [ForeignKey("League")]
-        public int LeagueId { get; set; }
-
-        public League? League { get; set; }
-
-        public double WinPercentage
+        public double winPercentage
         {
             get
             {
@@ -32,10 +28,16 @@ namespace Sports_Hub.Models
                 {
                     return 0;
                 }
+                else { return Wins / (Wins + Losses) * 100; }
 
-                return (double)Wins / (Wins + Losses) * 100;
             }
         }
+
+        [ForeignKey("League")]
+        [Display(Name = "League")]
+        public int LeagueId { get; set; }
+
+        public League? League { get; set; }
     }
 }
 
