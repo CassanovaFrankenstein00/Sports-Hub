@@ -28,6 +28,9 @@
                 @Html.DisplayNameFor(model => model.Losses)
             </th>
             <th>
+                @Html.DisplayNameFor(model => model.winPercentage)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.League)
             </th>
             <th></th>
@@ -50,6 +53,9 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Losses)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.winPercentage)%
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.League.LeagueName)
