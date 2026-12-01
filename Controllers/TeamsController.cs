@@ -20,10 +20,60 @@ namespace Sports_Hub.Controllers
         }
 
         // GET: Teams
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(
+     string? searchString, string? sortOrder)
         {
-            var sportsHubContext = _context.Teams.Include(t => t.League);
-            return View(await sportsHubContext.ToListAsync());
+            ViewData["CurrentFilter"] = searchString;
+            ViewData["CurrentSort"] = sortOrder;
+
+            ViewData["NameSort"] =
+                sortOrder == "name" ? "name_desc" : "name";
+
+            ViewData["WinsSort"] =
+                sortOrder == "wins" ? "wins_desc" : "wins";
+
+            ViewData["LossesSort"] =
+                sortOrder == "losses" ? "losses_desc" : "losses";
+
+            var teams = _context.Teams
+                .Include(t => t.League)
+                .AsQueryable();
+
+            // Search
+            if (!string.IsNullOrWhiteSpace(searchString))
+            {
+                teams = teams.Where(t => t.TeamName.Contains(searchString));
+            }
+
+            // Sorting
+            switch (sortOrder)
+            {
+                case "name_desc":
+                    teams = teams.OrderByDescending(t => t.TeamName);
+                    break;
+
+                case "wins":
+                    teams = teams.OrderBy(t => t.Wins);
+                    break;
+
+                case "wins_desc":
+                    teams = teams.OrderByDescending(t => t.Wins);
+                    break;
+
+                case "losses":
+                    teams = teams.OrderBy(t => t.Losses);
+                    break;
+
+                case "losses_desc":
+                    teams = teams.OrderByDescending(t => t.Losses);
+                    break;
+
+                default:
+                    teams = teams.OrderBy(t => t.TeamName);
+                    break;
+            }
+
+            return View(await teams.ToListAsync());
         }
 
         // GET: Teams/Details/5

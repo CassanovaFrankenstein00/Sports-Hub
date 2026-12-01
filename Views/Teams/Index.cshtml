@@ -9,11 +9,27 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+
+
+<form asp-action="Index" method="get">
+    <input type="text"
+           name="searchString"
+           placeholder="Search teams..."
+           value="@ViewData["CurrentFilter"]" />
+
+    <button type="submit">Search</button>
+
+    <a asp-action="Index">Clear</a>
+</form>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.TeamName)
+                <a asp-action="Index"
+                   asp-route-sortOrder="@ViewData["NameSort"]"
+                   asp-route-searchString="@ViewData["CurrentFilter"]">
+                    Team Name &#8597;
+                </a>
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.City)
@@ -22,13 +38,18 @@
                 @Html.DisplayNameFor(model => model.Stadium)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Wins)
+                <a asp-action="Index"
+                   asp-route-sortOrder="@ViewData["WinsSort"]"
+                   asp-route-searchString="@ViewData["CurrentFilter"]">
+                    Wins &#8597;
+                </a>
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Losses)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.winPercentage)
+                <a asp-action="Index"
+                   asp-route-sortOrder="@ViewData["LossesSort"]"
+                   asp-route-searchString="@ViewData["CurrentFilter"]">
+                    Losses &#8597;
+                </a>
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.League)
@@ -37,35 +58,33 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.TeamName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.City)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Stadium)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Wins)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Losses)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.winPercentage)%
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.League.LeagueName)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.TeamId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.TeamId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.TeamId">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TeamName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.City)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Stadium)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Wins)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Losses)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.League.LeagueName)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.TeamId">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.TeamId">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.TeamId">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
