@@ -97,9 +97,6 @@ namespace Sports_Hub.Migrations
                     b.Property<double>("Wins")
                         .HasColumnType("float");
 
-                    b.Property<double>("winPercentage")
-                        .HasColumnType("float");
-
                     b.HasKey("TeamId");
 
                     b.HasIndex("LeagueId");
