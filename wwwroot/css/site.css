@@ -1,31 +1,90 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* Form Styling */
+
+.team-form {
+    background-color: #F0F1F3;
+    border-radius: 10px;
+}
+
+.team-form .card-header {
+    background-color: #E4E7EB;
+    border-radius: 10px 10px 0 0;
+    padding: 15px;
+}
+
+.team-form .card-body {
+    background-color: #F0F1F3;
+    border-radius: 0 0 10px 10px;
+    padding: 20px;
+}
+
+.team-form .form-control,
+.team-form .form-select {
+    background-color: #DDE1E6;
+    border: 1px solid #C5CAD1;
+    border-radius: 8px;
+}
+
+.team-form .form-control:focus,
+.team-form .form-select:focus {
+    background-color: white;
+}
+
+.team-form .form-control::placeholder {
+    color: #6B7280;
+}
+
+/*  Standings Table */
+
+.team-form .table {
+    background-color: #F0F1F3;
+}
+
+.team-form .table th {
+    background-color: #E4E7EB;
+}
+
+.team-form .table td {
+    background-color: #F0F1F3;
+}
+
+.team-form .table-hover tbody tr:hover td {
+    background-color: #DDE1E6;
 }
