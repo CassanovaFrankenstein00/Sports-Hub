@@ -21,10 +21,14 @@ namespace Sports_Hub.Controllers
 
         // GET: Teams
         public async Task<IActionResult> Index(
-     string? searchString, string? sortOrder)
+    string? searchString, string? sortOrder, int? leagueId)
         {
             ViewData["CurrentFilter"] = searchString;
             ViewData["CurrentSort"] = sortOrder;
+
+            ViewData["CurrentLeague"] = leagueId;
+            ViewBag.Leagues = new SelectList(
+                _context.Leagues, "LeagueId", "LeagueName", leagueId);
 
             ViewData["NameSort"] =
                 sortOrder == "name" ? "name_desc" : "name";
@@ -39,6 +43,11 @@ namespace Sports_Hub.Controllers
                 .Include(t => t.League)
                 .AsQueryable();
 
+            // Filter teams by league
+            if (leagueId.HasValue)
+            {
+                teams = teams.Where(t => t.LeagueId == leagueId.Value);
+            }
             // Search
             if (!string.IsNullOrWhiteSpace(searchString))
             {
